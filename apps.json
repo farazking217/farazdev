@@ -1,0 +1,53 @@
+{
+  "site": {
+    "name": "Faraz Dev",
+    "email": "farazkingtool@gmail.com",
+    "whatsappChannel": "https://whatsapp.com/channel/0029Vb5vSUvGehEDd61AwH2g",
+    "githubUrl": "https://github.com/"
+  },
+  "apps": [
+    {
+      "id": "tasbeeh-counter",
+      "name": "Tasbeeh Counter",
+      "tagline": "Simple & Peaceful Digital Dhikr App",
+      "description": "Ek halki, khoobsurat aur aasan digital tasbeeh app jis se aap rozana ka zikar bina kisi mushkil ke track aur save kar sakte hain.",
+      "category": "islamic",
+      "icon": "📿",
+      "status": "active",
+      "version": "1.0",
+      "size": "~8 MB",
+      "minAndroid": "Android 7.0+",
+      "downloadUrl": "#",
+      "detailPage": "tasbeeh-counter.html",
+      "privacyPage": "privacy-tasbeeh.html",
+      "features": [
+        "One-tap smooth counter button",
+        "Auto-save progress (offline support)",
+        "Custom target (33, 100 ya apni marzi)",
+        "Light vibration feedback",
+        "Clean & battery-friendly design"
+      ]
+    },
+    {
+      "id": "next-app",
+      "name": "Next App Coming Soon",
+      "tagline": "New Useful Android Utility",
+      "description": "Jald hi ek aur simple, fast aur faida mand Android app aa rahi hai. Updates ke liye WhatsApp Channel join karein.",
+      "category": "tools",
+      "icon": "🚀",
+      "status": "coming_soon",
+      "version": "Soon",
+      "size": "TBA",
+      "minAndroid": "Android 7.0+",
+      "downloadUrl": "#",
+      "detailPage": "",
+      "privacyPage": "",
+      "features": [
+        "Lightweight & fast APK",
+        "Clean modern Android UI",
+        "Offline-first experience",
+        "Regular updates by Faraz Dev"
+      ]
+    }
+  ]
+}
