@@ -1,9 +1,28 @@
 {
   "site": {
     "name": "Faraz Dev",
+    "eyebrow": "Available for Android App Projects",
     "email": "farazkingtool@gmail.com",
     "whatsappChannel": "https://whatsapp.com/channel/0029Vb5vSUvGehEDd61AwH2g",
-    "githubUrl": "https://github.com/"
+    "githubUrl": "https://github.com/",
+    "copyright": "© 2027 Faraz Dev. All rights reserved."
+  },
+  "support": {
+    "enabled": true,
+    "icon": "💬",
+    "title": "Need Help? 👋",
+    "subtitle": "Fast updates aur support ke liye niche se choose karein:",
+    "color": "emerald",
+    "showWhatsapp": true,
+    "whatsappLabel": "WhatsApp Channel",
+    "showEmail": true,
+    "emailLabel": "Email Support",
+    "showCopyEmail": true,
+    "copyLabel": "Copy Support Email",
+    "customEnabled": false,
+    "customIcon": "📢",
+    "customLabel": "Telegram / YouTube",
+    "customUrl": ""
   },
   "apps": [
     {
