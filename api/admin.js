@@ -178,7 +178,7 @@ function loginPageHtml(errorMsg = "", configMissing = false) {
 </head>
 <body>
   <div class="card">
-    <div class="logo">FD</div>
+    <div class="logo" style="overflow:hidden;padding:0;"><img src="https://i.ibb.co/rKwzRN9S/file-00000000bf547208afa050d0ecfc8a64.png" alt="Faraz Dev" style="width:100%;height:100%;object-fit:cover;" /></div>
     <h1>Admin Login</h1>
     <p class="sub">Protected server-side access • Faraz Dev</p>
     ${configMissing ? `<div class="warn">Vercel Environment Variables (<b>ADMIN_EMAIL</b> aur <b>ADMIN_PASSWORD</b>) abhi set nahi hue.</div>` : ""}
