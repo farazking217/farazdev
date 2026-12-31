@@ -1,107 +1,221 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Tasbeeh Counter | Faraz Dev</title>
+  <title>Privacy Policy — Tasbeeh Counter (By Faraz Dev)</title>
   <style>
     :root {
-      --bg: #070d16; --card: #101b2e; --border: rgba(255,255,255,0.09);
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981;
+      --bg: #070a09;
+      --card: #101513;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f6dc84;
+      --text: #f5f2ea;
+      --muted: #a6aca6;
     }
-    [data-theme="light"] {
-      --bg: #f4f7fb; --card: #ffffff; --border: rgba(15,23,42,0.12);
-      --text: #0f172a; --muted: #475569; --accent: #059669;
-    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.75;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.65;
+      padding: 28px 16px 48px;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { width: min(820px, 92%); margin: 0 auto; padding: 28px 0 60px; }
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 24px; gap: 12px; flex-wrap: wrap;
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .back-btn, .theme-btn {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-weight: 600; cursor: pointer;
+
+    header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: clamp(22px, 5vw, 40px);
+
+    .bismillah {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      direction: rtl;
+      margin-bottom: 8px;
     }
-    h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); margin-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-    h2 { font-size: 1.2rem; margin: 26px 0 8px; color: var(--accent); }
-    p, li { color: var(--muted); font-size: 0.96rem; margin-bottom: 10px; }
-    ul { padding-left: 20px; margin-bottom: 12px; }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    p, li {
+      font-size: 0.94rem;
+      color: #d9dcd9;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    a {
+      color: var(--gold-light);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
     footer {
-      text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 28px;
+      text-align: center;
+      padding-top: 18px;
+      margin-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--gold-light);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <a href="index.html" class="back-btn">← Faraz Dev Home</a>
-      <button class="theme-btn" id="themeToggle">🌙 Theme</button>
-    </div>
-
-    <div class="card">
+  <main class="container">
+    <header>
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <h1>Privacy Policy — Tasbeeh Counter</h1>
-      <p class="meta">Developer: <strong>Faraz Dev</strong> &nbsp;|&nbsp; Last Updated: December 30, 2026</p>
+      <div class="meta">
+        Effective Date: <strong>01/01/2027</strong><br />
+        App Name: <strong>Tasbeeh Counter</strong> &bull; Package: <code>com.farazdev.tasbeehcounter</code><br />
+        Developer: <strong>Faraz Dev (Muhammad Faraz)</strong>
+      </div>
+    </header>
 
-      <p><strong>Faraz Dev</strong> built the <strong>Tasbeeh Counter</strong> app as a free Android application. This page explains how information is handled when you use the app.</p>
+    <section>
+      <h2>1. Information We Collect</h2>
+      <p>
+        Tasbeeh Counter does not collect, store, or transmit any personal information such as your name,
+        email address, phone number, contacts, or precise location to any server operated by the developer.
+      </p>
+    </section>
 
-      <h2>1. Information Collection and Use</h2>
-      <p>We do not require account registration and we do not directly collect personally identifiable information such as your name, phone number, or home address. Your dhikr/tasbeeh counts and app preferences are stored <strong>locally on your own device</strong> only.</p>
+    <section>
+      <h2>2. Local Data Storage &amp; No Account / Deletion</h2>
+      <p>
+        All of your zikr counts, daily goals, streaks, custom tasbeeh entries, and app preferences
+        (theme, sound, vibration, and smart modes) are stored locally on your device using Android WebView
+        local storage.
+      </p>
+      <p style="margin-top: 8px;">
+        This app does not require creating an account, so we do not hold any user data on our servers to
+        delete. All locally saved data is permanently removed whenever you clear the app's storage/data
+        from your phone settings or uninstall the app (unless you manually save a backup).
+      </p>
+    </section>
 
-      <h2>2. Third-Party Services (Google AdMob)</h2>
-      <p>The app may display ads powered by third-party services such as <strong>Google AdMob</strong> to keep the app free. These services may collect limited non-personal device information (such as Advertising ID, device model, and approximate crash/performance data) in accordance with their own privacy policies.</p>
+    <section>
+      <h2>3. Advertising (Google AdMob)</h2>
+      <p>
+        Tasbeeh Counter displays banner advertisements provided by Google AdMob. While core tasbeeh
+        counting features work offline, an internet connection is required to load advertisements.
+        Google AdMob and its third-party partners may collect and use certain device data, including
+        your device's Advertising ID, IP address, and general diagnostic or interaction data, to serve
+        and measure ads in accordance with Google's Privacy Policy:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Permissions Used</h2>
       <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
-        <li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">Google AdMob Privacy Information</a></li>
+        <li><strong>VIBRATE:</strong> Used only to provide optional haptic feedback when counting.</li>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Used only to load Google AdMob banner advertisements.</li>
       </ul>
+    </section>
 
-      <h2>3. Log Data</h2>
-      <p>If an error occurs in the app, third-party libraries or the Android system may collect diagnostic data (such as device model, OS version, and timestamp) to help improve app stability.</p>
-
-      <h2>4. Local Storage & Offline Use</h2>
-      <p>Tasbeeh Counter works offline. If you clear app data or uninstall the app, your locally saved counts will be removed from your device.</p>
-
+    <section>
       <h2>5. Children's Privacy</h2>
-      <p>We do not knowingly collect personal information from children under 13. If you believe a child has provided personal data via a third-party service, please contact us.</p>
+      <p>
+        Tasbeeh Counter is designed for everyone, and children may also use this app safely for daily zikr.
+        We do not knowingly collect any personal information from children under the age of 13.
+      </p>
+    </section>
 
-      <h2>6. Security</h2>
-      <p>Because the app does not send your personal dhikr counts to any external server operated by Faraz Dev, your usage remains private on your device.</p>
+    <section>
+      <h2>6. Islamic Note &amp; Disclaimer</h2>
+      <p>
+        This app is a respectful digital counting aid intended to help with daily remembrance (Zikr) with
+        focus and sincerity (khushoo). For religious rulings, authenticity of virtues, or Islamic guidance,
+        please consult a qualified Islamic scholar.
+      </p>
+    </section>
 
-      <h2>7. Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. Any updates will be posted on this page with a revised date.</p>
+    <section>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        This Privacy Policy may be updated from time to time. Any updates will be posted on this page
+        with a revised effective date.
+      </p>
+    </section>
 
+    <section>
       <h2>8. Contact Us</h2>
-      <p>If you have any questions or suggestions about this Privacy Policy, please contact:</p>
-      <ul>
-        <li><strong>Developer:</strong> Faraz Dev</li>
-        <li><strong>Email:</strong> <a href="mailto:farazkingtool@gmail.com">farazkingtool@gmail.com</a></li>
-        <li><strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029Vb5vSUvGehEDd61AwH2g" target="_blank" rel="noopener">Join Faraz Dev Channel</a></li>
-      </ul>
-    </div>
+      <div class="contact-box">
+        <div><strong>Developer:</strong> Faraz Dev (Muhammad Faraz)</div>
+        <div><strong>Email:</strong> <a href="mailto:farazkingtool@gmail.com">farazkingtool@gmail.com</a></div>
+        <div><strong>WhatsApp Channel:</strong> <a href="https://whatsapp.com/channel/0029VbADT4yJJhzcIm7QTb0u" target="_blank" rel="noopener noreferrer">https://whatsapp.com/channel/0029VbADT4yJJhzcIm7QTb0u</a></div>
+        <div><strong>GitHub:</strong> <a href="https://github.com/farazking217/farazdev-tasbeeh" target="_blank" rel="noopener noreferrer">https://github.com/farazking217/farazdev-tasbeeh</a></div>
+      </div>
+    </section>
 
-    <footer>© 2027 Faraz Dev. All rights reserved.</footer>
-  </div>
-
-  <script>
-    const btn = document.getElementById("themeToggle");
-    function setTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem("faraz_theme", t);
-      btn.textContent = t === "dark" ? "☀️ Light" : "🌙 Dark";
-    }
-    setTheme(localStorage.getItem("faraz_theme") || "dark");
-    btn.addEventListener("click", () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
-  </script>
+    <footer>
+      <strong>&copy; 2027 Faraz Dev</strong> &bull; All Rights Reserved
+    </footer>
+  </main>
 </body>
 </html>
