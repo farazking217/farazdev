@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Faraz Dev — VIP Admin Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070b12'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5b942' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3EFD%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #05080f;
+      --bg-2: #0a101d;
+      --sidebar: #080d17;
+      --card: rgba(15, 22, 37, 0.82);
+      --card-solid: #0f1625;
+      --soft: #131c2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 185, 66, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --gold: #f5b942;
+      --purple: #a855f7;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(245, 185, 66, 0.11), transparent 34%),
+        radial-gradient(circle at 92% 18%, rgba(16, 185, 129, 0.13), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(6, 182, 212, 0.09), transparent 38%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 80;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 1rem;
+      color: #090d16;
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-text strong { display: block; font-size: 1.08rem; letter-spacing: -0.3px; }
+    .brand-text span {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    .nav-group { display: grid; gap: 6px; flex: 1; align-content: start; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-item .ni-ico { font-size: 1.15rem; width: 22px; text-align: center; }
+    .nav-item .ni-badge {
+      margin-left: auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--gold);
+    }
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.18), rgba(16, 185, 129, 0.12));
+      border-color: var(--border-gold);
+      color: var(--text);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .nav-item.active .ni-ico { filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.5)); }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .draft-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 10px;
+      font-size: 0.78rem; color: var(--muted);
+      background: var(--soft); border: 1px solid var(--border);
+    }
+    .draft-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+    .draft-pill.dirty .draft-dot {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    /* Main Area */
+    .main {
+      padding: 22px 28px 60px;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .topbar h1 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; letter-spacing: -0.4px; }
+    .topbar p { font-size: 0.86rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      color: #0b0f19;
+      box-shadow: 0 8px 22px rgba(245, 185, 66, 0.3);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+    .btn-soft {
+      background: var(--card-solid);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-soft:hover { border-color: var(--border-gold); color: var(--gold); }
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fbbf24;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.36);
+      color: #f87171;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 9px; }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      opacity: 0.85;
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center; font-size: 1.15rem;
+      background: var(--soft); border: 1px solid var(--border);
+    }
+    .kpi-value { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+    .dash-banner {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .dash-banner h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .dash-banner p { color: var(--muted); font-size: 0.9rem; max-width: 560px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 20px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 16px;
+    }
+    .panel-head h3 { font-size: 1.08rem; }
+    .panel-head p { font-size: 0.82rem; color: var(--muted); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .quick-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    .quick-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .quick-card .q-ico { font-size: 1.6rem; margin-bottom: 8px; display: block; }
+    .quick-card strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .quick-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Apps Toolbar */
+    .apps-toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .search-input {
+      flex: 1; min-width: 210px; max-width: 340px;
+      position: relative;
+    }
+    .search-input input { padding-left: 38px; }
+    .search-input::before {
+      content: "🔍";
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      font-size: 0.9rem; pointer-events: none;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill-btn {
+      padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-solid);
+      color: var(--muted); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      color: #090d16; border-color: transparent;
+    }
+
+    /* Apps Card Grid (VIP Look!) */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all 0.25s ease;
+    }
+    .app-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+    }
+    .ac-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .ac-brand { display: flex; align-items: center; gap: 12px; }
+    .ac-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 1.8rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 185, 66, 0.16));
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .ac-brand h4 { font-size: 1.08rem; font-weight: 800; margin-bottom: 2px; }
+    .ac-brand small { color: var(--gold); font-size: 0.78rem; font-weight: 600; }
+    .ac-desc { color: var(--muted); font-size: 0.85rem; flex: 1; }
+    .ac-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta-tag {
+      padding: 3px 9px; border-radius: 8px; font-size: 0.74rem;
+      background: var(--soft); border: 1px solid var(--border); color: var(--muted);
+    }
+    .status-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap;
+    }
+    .st-active { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .st-paused { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .st-coming_soon { background: rgba(6, 182, 212, 0.18); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .st-hidden { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .ac-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Form Controls */
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { min-height: 84px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .field-stack { display: grid; gap: 14px; }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 14px; border-radius: 13px;
+      background: var(--soft); border: 1px solid var(--border);
+    }
+    .toggle-row strong { display: block; font-size: 0.9rem; }
+    .toggle-row span { font-size: 0.78rem; color: var(--muted); }
+    .switch {
+      position: relative; width: 46px; height: 26px; flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: #283347; border-radius: 999px; transition: 0.25s;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 20px; height: 20px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    .switch input:checked + .slider { background: linear-gradient(135deg, var(--emerald), var(--cyan)); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Support Customizer Split + Live Preview */
+    .support-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .emoji-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .em-chip {
+      width: 40px; height: 40px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--soft);
+      font-size: 1.25rem; cursor: pointer; transition: 0.15s ease;
+    }
+    .em-chip:hover, .em-chip.active { border-color: var(--gold); background: rgba(245, 185, 66, 0.16); transform: scale(1.06); }
+
+    .color-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+    .swatch {
+      padding: 8px 14px; border-radius: 11px; border: 2px solid transparent;
+      font-size: 0.8rem; font-weight: 700; color: #fff; cursor: pointer;
+    }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.45); }
+    .sw-emerald { background: linear-gradient(135deg, #22c55e, #059669); }
+    .sw-gold { background: linear-gradient(135deg, #f5b942, #ea580c); color: #0b0f19; }
+    .sw-cyan { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+    .sw-purple { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+    /* Live Preview Phone Box */
+    .preview-stage {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), #060a12 75%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      min-height: 410px;
+      position: sticky;
+      top: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .preview-label {
+      position: absolute; top: 14px; left: 16px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.9px;
+      text-transform: uppercase; color: var(--gold);
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 185, 66, 0.14); border: 1px solid var(--border-gold);
+    }
+    .prev-popup {
+      width: 100%; max-width: 260px;
+      background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
+    }
+    .prev-popup h4 { font-size: 0.96rem; margin-bottom: 3px; }
+    .prev-popup p { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .prev-item {
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 11px; border-radius: 11px;
+      background: #162033; border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem; font-weight: 600; margin-bottom: 7px;
+    }
+    .prev-item:last-child { margin-bottom: 0; }
+    .prev-fab {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 1.45rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      border: none;
+    }
+
+    /* Export Code Block */
+    .json-preview {
+      width: 100%;
+      min-height: 290px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      background: #06090f;
+      color: #6ee7b7;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 300; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(650px, 100%); max-height: 92vh; overflow-y: auto;
+      background: var(--card-solid); border: 1px solid var(--border-gold);
+      border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal-head h2 { font-size: 1.25rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; bottom: 24px;
+      transform: translateX(-50%) translateY(18px);
+      background: linear-gradient(135deg, var(--gold), #f97316);
+      color: #090d16; padding: 11px 22px; border-radius: 999px;
+      font-weight: 800; font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(245, 185, 66, 0.35);
+      opacity: 0; pointer-events: none; z-index: 400;
+      transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.6); z-index: 70;
+    }
+    .overlay.open { display: block; }
+
+    @media (max-width: 960px) {
+      .support-layout { grid-template-columns: 1fr; }
+      .preview-stage { position: static; min-height: 330px; }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; width: 270px;
+        transform: translateX(-105%); transition: transform 0.25s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .main { padding: 16px 16px 60px; }
+      .ac-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="shell">
+    <!-- VIP Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">FD</div>
+        <div class="brand-text">
+          <strong>Faraz Dev</strong>
+          <span>VIP Admin Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-group" id="sidebarNav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="ni-ico">📊</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="apps">
+          <span class="ni-ico">📱</span> Apps Manager
+          <span class="ni-badge" id="navAppCount">0</span>
+        </button>
+        <button class="nav-item" data-view="support">
+          <span class="ni-ico">💬</span> Support Widget
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="ni-ico">🎨</span> Site Settings
+        </button>
+        <button class="nav-item" data-view="export">
+          <span class="ni-ico">🚀</span> Export & Deploy
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="draft-pill" id="draftStatus">
+          <span class="draft-dot"></span>
+          <span id="draftText">Synced with live</span>
+        </div>
+        <a href="index.html" class="btn btn-soft btn-sm">← Live Website Dekhen</a>
+        <a href="/admin.html?action=logout" class="btn btn-danger btn-sm">🚪 Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSub">Faraz Dev website ka complete VIP control panel</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-soft" id="topCopyBtn">📋 Copy JSON</button>
+          <button class="btn btn-gold" id="topAddBtn">+ Nayi App</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section class="view active" id="view-dashboard">
+        <div class="dash-banner">
+          <div>
+            <h2>Assalam-o-Alaikum, Faraz Dev! 👑</h2>
+            <p>Yahan se apni apps, floating Support/Live Chat icon, colors aur website settings manage karein. Edit ke baad bas <strong>apps.json</strong> GitHub pe update karein — Vercel 10 sec me live kar dega!</p>
+          </div>
+          <button class="btn btn-emerald" onclick="switchView('export')">🚀 Export apps.json →</button>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Quick Actions</h3>
+              <p>Ek click me zaroori sections kholein</p>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" onclick="openModal(-1)">
+              <span class="q-ico">➕</span>
+              <strong>Add New App</strong>
+              <span>Naya app card banayein</span>
+            </button>
+            <button class="quick-card" onclick="switchView('support')">
+              <span class="q-ico">💬</span>
+              <strong>Edit Support Icon</strong>
+              <span>Icon, color & WhatsApp link</span>
+            </button>
+            <button class="quick-card" onclick="switchView('settings')">
+              <span class="q-ico">⚙️</span>
+              <strong>Site Settings</strong>
+              <span>Email, hero text & copyright</span>
+            </button>
+            <button class="quick-card" onclick="downloadJson()">
+              <span class="q-ico">⬇️</span>
+              <strong>Download apps.json</strong>
+              <span>Ready-to-upload GitHub file</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPS MANAGER VIEW -->
+      <section class="view" id="view-apps">
+        <div class="apps-toolbar">
+          <div class="search-input">
+            <input type="text" id="adminSearch" placeholder="App search karein..." />
+          </div>
+          <div class="filter-pills" id="adminFilters">
+            <button class="pill-btn active" data-filter="all">All</button>
+            <button class="pill-btn" data-filter="active">Active</button>
+            <button class="pill-btn" data-filter="paused">Paused</button>
+            <button class="pill-btn" data-filter="coming_soon">Soon</button>
+            <button class="pill-btn" data-filter="hidden">Hidden</button>
+          </div>
+        </div>
+        <div class="apps-grid" id="appsGrid"></div>
+      </section>
+
+      <!-- SUPPORT WIDGET VIEW -->
+      <section class="view" id="view-support">
+        <div class="support-layout">
+          <div class="panel field-stack">
+            <div class="panel-head" style="margin-bottom:4px;">
+              <div>
+                <h3>Floating Support / Live Chat Icon</h3>
+                <p>Website ke bottom-right corner wala icon yahan se 100% customize karein</p>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <div><strong>Show Support Icon</strong><span>Website pe floating button dikhayein ya band karein</span></div>
+              <label class="switch"><input type="checkbox" id="supEnabled" /><span class="slider"></span></label>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label>Button Icon (Emoji)</label>
+                <input type="text" id="supIcon" maxlength="4" />
+                <div class="emoji-picker" id="emojiPicker">
+                  <button type="button" class="em-chip">💬</button>
+                  <button type="button" class="em-chip">🎧</button>
+                  <button type="button" class="em-chip">📲</button>
+                  <button type="button" class="em-chip">✨</button>
+                  <button type="button" class="em-chip">❓</button>
+                  <button type="button" class="em-chip">🤝</button>
+                  <button type="button" class="em-chip">🚀</button>
+                </div>
+              </div>
+              <div>
+                <label>Button Color Theme</label>
+                <div class="color-swatches" id="colorSwatches">
+                  <button type="button" class="swatch sw-emerald" data-color="emerald">Emerald</button>
+                  <button type="button" class="swatch sw-gold" data-color="gold">VIP Gold</button>
+                  <button type="button" class="swatch sw-cyan" data-color="cyan">Cyan</button>
+                  <button type="button" class="swatch sw-purple" data-color="purple">Purple</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div><label>Popup Heading</label><input type="text" id="supTitle" placeholder="Need Help? 👋" /></div>
+              <div><label>Popup Subtitle</label><input type="text" id="supSubtitle" placeholder="Fast updates aur support..." /></div>
+            </div>
+
+            <div class="toggle-row">
+              <div><strong>WhatsApp Channel Button</strong><span>Site Settings wala WhatsApp link use hoga</span></div>
+              <label class="switch"><input type="checkbox" id="supShowWa" /><span class="slider"></span></label>
+            </div>
+            <div><label>WhatsApp Button Text</label><input type="text" id="supWaLabel" placeholder="WhatsApp Channel" /></div>
+
+            <div class="toggle-row">
+              <div><strong>Email Support Button</strong><span>Direct email app kholega</span></div>
+              <label class="switch"><input type="checkbox" id="supShowMail" /><span class="slider"></span></label>
+            </div>
+            <div><label>Email Button Text</label><input type="text" id="supMailLabel" placeholder="Email Support" /></div>
+
+            <div class="toggle-row">
+              <div><strong>Copy Email Button</strong><span>1-click copy email button</span></div>
+              <label class="switch"><input type="checkbox" id="supShowCopy" /><span class="slider"></span></label>
+            </div>
+            <div><label>Copy Button Text</label><input type="text" id="supCopyLabel" placeholder="Copy Support Email" /></div>
+
+            <div class="toggle-row">
+              <div><strong>Extra Custom Link</strong><span>Telegram, YouTube, Instagram ya Direct WhatsApp</span></div>
+              <label class="switch"><input type="checkbox" id="supCustomOn" /><span class="slider"></span></label>
+            </div>
+            <div class="grid-2">
+              <div><label>Custom Icon</label><input type="text" id="supCustomIcon" maxlength="4" placeholder="📢" /></div>
+              <div><label>Custom Label</label><input type="text" id="supCustomLabel" placeholder="YouTube / Telegram" /></div>
+            </div>
+            <div><label>Custom URL</label><input type="url" id="supCustomUrl" placeholder="https://..." /></div>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="preview-stage">
+            <span class="preview-label">● Live Preview</span>
+            <div class="prev-popup" id="prevPopup">
+              <h4 id="prevTitle">Need Help? 👋</h4>
+              <p id="prevSubtitle">Fast updates aur support ke liye niche se choose karein:</p>
+              <div id="prevItems"></div>
+            </div>
+            <button type="button" class="prev-fab sw-emerald" id="prevFab">💬</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITE SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <div class="panel field-stack">
+          <div class="panel-head" style="margin-bottom:4px;">
+            <div>
+              <h3>Global Website Settings</h3>
+              <p>Ye settings poore website (Hero, Contact, Support popup, Footer) pe apply hoti hain</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div><label>Developer / Site Name</label><input type="text" id="setName" placeholder="Faraz Dev" /></div>
+            <div><label>Hero Badge Text</label><input type="text" id="setEyebrow" placeholder="Available for Android App Projects" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>Support Email</label><input type="email" id="setEmail" placeholder="farazkingtool@gmail.com" /></div>
+            <div><label>WhatsApp Channel URL</label><input type="url" id="setWa" placeholder="https://whatsapp.com/channel/..." /></div>
+          </div>
+          <div class="grid-2">
+            <div><label>GitHub Profile URL</label><input type="url" id="setGithub" placeholder="https://github.com/..." /></div>
+            <div><label>Footer Copyright Text</label><input type="text" id="setCopyright" placeholder="© 2027 Faraz Dev. All rights reserved." /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPORT VIEW -->
+      <section class="view" id="view-export">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Export & Deploy to GitHub + Vercel</h3>
+              <p>1) Copy ya Download karein → 2) GitHub me <strong>apps.json</strong> replace karein → 3) Commit! (10 sec me live)</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-gold" id="expCopyBtn">📋 Copy apps.json</button>
+              <button class="btn btn-emerald" id="expDlBtn">⬇ Download apps.json</button>
+              <button class="btn btn-warn" id="expResetBtn">↻ Reset to Live</button>
+            </div>
+          </div>
+          <textarea class="json-preview" id="jsonPreview" readonly></textarea>
+        </div>
+
+        <div class="panel field-stack">
+          <div class="panel-head" style="margin-bottom:0;">
+            <div>
+              <h3>Import / Restore Backup JSON</h3>
+              <p>Purana <code>apps.json</code> yahan paste karke wapas load kar sakte hain</p>
+            </div>
+            <button class="btn btn-soft" id="importJsonBtn">📥 Load Pasted JSON</button>
+          </div>
+          <textarea id="importBox" style="min-height:110px; font-family:monospace; font-size:0.82rem;" placeholder='Yahan apna apps.json paste karein...'></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit App Modal -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Add New App</h2>
+        <button type="button" class="btn btn-soft btn-sm" id="closeModalX">✕</button>
+      </div>
+      <form id="appForm" class="field-stack">
+        <div class="grid-2">
+          <div><label>App Name *</label><input type="text" id="fName" required placeholder="e.g. Tasbeeh Counter" /></div>
+          <div><label>Icon (Emoji)</label><input type="text" id="fIcon" placeholder="📱" maxlength="4" /></div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Category</label>
+            <select id="fCat">
+              <option value="islamic">Islamic</option>
+              <option value="tools">Tools</option>
+              <option value="games">Games</option>
+            </select>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="fStatus">
+              <option value="active">Active (Live)</option>
+              <option value="paused">Paused (Temporary Stop)</option>
+              <option value="coming_soon">Coming Soon</option>
+              <option value="hidden">Hidden (Chhupa dein)</option>
+            </select>
+          </div>
+        </div>
+        <div><label>Tagline</label><input type="text" id="fTagline" placeholder="Simple & fast Android app" /></div>
+        <div><label>Description</label><textarea id="fDesc" placeholder="App ki mukhtasir detail..."></textarea></div>
+        <div class="grid-2">
+          <div><label>Version</label><input type="text" id="fVersion" placeholder="1.0" /></div>
+          <div><label>Size</label><input type="text" id="fSize" placeholder="~8 MB" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Min Android</label><input type="text" id="fAndroid" placeholder="Android 7.0+" /></div>
+          <div><label>Download Link (Uptodown)</label><input type="text" id="fDownload" placeholder="#" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Detail Page (optional)</label><input type="text" id="fDetail" placeholder="tasbeeh-counter.html" /></div>
+          <div><label>Privacy Page (optional)</label><input type="text" id="fPrivacy" placeholder="privacy-tasbeeh.html" /></div>
+        </div>
+        <div>
+          <label>Features (Har line me 1 feature)</label>
+          <textarea id="fFeatures" placeholder="One-tap smooth counter&#10;Offline support&#10;Auto-save progress"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-gold">💾 Save App</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const DRAFT_KEY = "faraz_vip_admin_draft_v2";
+    const DEFAULT_STATE = {
+      site: {
+        name: "Faraz Dev",
+        eyebrow: "Available for Android App Projects",
+        email: "farazkingtool@gmail.com",
+        whatsappChannel: "https://whatsapp.com/channel/0029Vb5vSUvGehEDd61AwH2g",
+        githubUrl: "https://github.com/",
+        copyright: "© 2027 Faraz Dev. All rights reserved."
+      },
+      support: {
+        enabled: true,
+        icon: "💬",
+        title: "Need Help? 👋",
+        subtitle: "Fast updates aur support ke liye niche se choose karein:",
+        color: "emerald",
+        showWhatsapp: true,
+        whatsappLabel: "WhatsApp Channel",
+        showEmail: true,
+        emailLabel: "Email Support",
+        showCopyEmail: true,
+        copyLabel: "Copy Support Email",
+        customEnabled: false,
+        customIcon: "📢",
+        customLabel: "Telegram / YouTube",
+        customUrl: ""
+      },
+      apps: [
+        {
+          id: "tasbeeh-counter",
+          name: "Tasbeeh Counter",
+          tagline: "Simple & Peaceful Digital Dhikr App",
+          description: "Ek halki, khoobsurat aur aasan digital tasbeeh app jis se aap rozana ka zikar bina kisi mushkil ke track aur save kar sakte hain.",
+          category: "islamic",
+          icon: "📿",
+          status: "active",
+          version: "1.0",
+          size: "~8 MB",
+          minAndroid: "Android 7.0+",
+          downloadUrl: "#",
+          detailPage: "tasbeeh-counter.html",
+          privacyPage: "privacy-tasbeeh.html",
+          features: [
+            "One-tap smooth counter button",
+            "Auto-save progress (offline support)",
+            "Custom target (33, 100 ya apni marzi)",
+            "Light vibration feedback",
+            "Clean & battery-friendly design"
+          ]
+        }
+      ]
+    };
+
+    const VIEW_META = {
+      dashboard: ["Dashboard", "Faraz Dev website ka complete VIP control panel"],
+      apps: ["Apps Manager", "Card grid me apps add, rename, duplicate, pause ya delete karein"],
+      support: ["Support Widget", "Live Chat / Support icon, popup text aur color live customize karein"],
+      settings: ["Site Settings", "Email, WhatsApp Channel, hero badge aur footer text update karein"],
+      export: ["Export & Deploy", "apps.json copy/download karke GitHub pe paste karein"]
+    };
+
+    let state = structuredClone ? structuredClone(DEFAULT_STATE) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let editIndex = -1;
+    let appFilter = "all";
+    let isDirty = false;
+
+    function mergeDefaults(raw) {
+      return {
+        site: Object.assign({}, DEFAULT_STATE.site, raw.site || {}),
+        support: Object.assign({}, DEFAULT_STATE.support, raw.support || {}),
+        apps: Array.isArray(raw.apps) ? raw.apps : []
+      };
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function markDirty(dirty) {
+      isDirty = dirty;
+      const pill = document.getElementById("draftStatus");
+      const text = document.getElementById("draftText");
+      pill.classList.toggle("dirty", dirty);
+      text.textContent = dirty ? "Draft saved — Export pending" : "Synced with live";
+    }
+
+    function saveDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+      markDirty(true);
+      updateExportBox();
+    }
+
+    /* Navigation */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll("#sidebarNav .nav-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === name);
+      });
+      const meta = VIEW_META[name] || ["Admin", ""];
+      document.getElementById("pageTitle").textContent = meta[0];
+      document.getElementById("pageSub").textContent = meta[1];
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+      if (name === "export") updateExportBox();
+      if (name === "support") updateSupportPreview();
+    }
+    document.querySelectorAll("#sidebarNav .nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.add("open"); overlay.classList.add("open");
+    });
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open"); overlay.classList.remove("open");
+    });
+
+    /* Render KPIs + Apps */
+    function renderKPIs() {
+      const c = { total: state.apps.length, active: 0, paused: 0, coming_soon: 0, hidden: 0 };
+      state.apps.forEach(a => { c[a.status] = (c[a.status] || 0) + 1; });
+      document.getElementById("navAppCount").textContent = c.total;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Total Apps</span><span class="kpi-icon">📱</span></div>
+          <div class="kpi-value">${c.total}</div>
+          <div class="kpi-sub">Portfolio me saved</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Live Active</span><span class="kpi-icon">✅</span></div>
+          <div class="kpi-value" style="color:var(--emerald)">${c.active}</div>
+          <div class="kpi-sub">Visitors ko dikh rahi hain</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Paused / Soon</span><span class="kpi-icon">⏸</span></div>
+          <div class="kpi-value" style="color:var(--gold)">${c.paused + c.coming_soon}</div>
+          <div class="kpi-sub">${c.paused} paused • ${c.coming_soon} soon</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Support Icon</span><span class="kpi-icon">${escapeHtml(state.support.icon || "💬")}</span></div>
+          <div class="kpi-value" style="font-size:1.45rem; padding-top:6px; color:${state.support.enabled ? "var(--emerald)" : "var(--danger)"}">${state.support.enabled ? "ON" : "OFF"}</div>
+          <div class="kpi-sub">Theme: ${escapeHtml(state.support.color)}</div>
+        </div>
+      `;
+    }
+
+    function renderApps() {
+      const q = document.getElementById("adminSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("appsGrid");
+      const items = state.apps
+        .map((app, idx) => ({ app, idx }))
+        .filter(({ app }) => {
+          const matchSt = appFilter === "all" || app.status === appFilter;
+          const hay = [app.name, app.tagline, app.category, app.description].join(" ").toLowerCase();
+          return matchSt && (!q || hay.includes(q));
+        });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1; text-align:center; color:var(--muted);">Is filter me koi app nahi mili. "+ Nayi App" dabao!</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(({ app, idx }) => `
+        <article class="app-card">
+          <div class="ac-top">
+            <div class="ac-brand">
+              <div class="ac-icon">${escapeHtml(app.icon || "📱")}</div>
+              <div>
+                <h4>${escapeHtml(app.name)}</h4>
+                <small>${escapeHtml(app.category)} • v${escapeHtml(app.version || "1.0")}</small>
+              </div>
+            </div>
+            <span class="status-pill st-${escapeHtml(app.status)}">${escapeHtml(app.status.replace("_", " "))}</span>
+          </div>
+          <p class="ac-desc">${escapeHtml(app.description || app.tagline || "No description yet.")}</p>
+          <div class="ac-meta">
+            ${app.size ? `<span class="meta-tag">${escapeHtml(app.size)}</span>` : ""}
+            ${app.minAndroid ? `<span class="meta-tag">${escapeHtml(app.minAndroid)}</span>` : ""}
+            <span class="meta-tag">${(app.features || []).length} features</span>
+          </div>
+          <div class="ac-actions">
+            <button class="btn btn-soft btn-sm" onclick="openModal(${idx})">✏️ Edit</button>
+            <button class="btn btn-warn btn-sm" onclick="togglePause(${idx})">${app.status === "paused" ? "▶ Resume" : "⏸ Pause"}</button>
+            <button class="btn btn-soft btn-sm" onclick="duplicateApp(${idx})">📄 Clone</button>
+            <button class="btn btn-soft btn-sm" onclick="moveApp(${idx}, -1)">↑ Up</button>
+            <button class="btn btn-soft btn-sm" onclick="toggleHide(${idx})">${app.status === "hidden" ? "👁 Show" : "🙈 Hide"}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteApp(${idx})">🗑 Delete</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function moveApp(i, dir) {
+      const t = i + dir;
+      if (t < 0 || t >= state.apps.length) return;
+      [state.apps[i], state.apps[t]] = [state.apps[t], state.apps[i]];
+      saveDraft(); renderAll();
+    }
+    function togglePause(i) {
+      state.apps[i].status = state.apps[i].status === "paused" ? "active" : "paused";
+      saveDraft(); renderAll();
+      toast(state.apps[i].name + " → " + state.apps[i].status);
+    }
+    function toggleHide(i) {
+      state.apps[i].status = state.apps[i].status === "hidden" ? "active" : "hidden";
+      saveDraft(); renderAll();
+      toast(state.apps[i].name + " → " + state.apps[i].status);
+    }
+    function duplicateApp(i) {
+      const copy = JSON.parse(JSON.stringify(state.apps[i]));
+      copy.name = copy.name + " Copy";
+      copy.id = copy.id + "-copy-" + Date.now().toString().slice(-3);
+      state.apps.splice(i + 1, 0, copy);
+      saveDraft(); renderAll();
+      toast("App clone ho gayi!");
+    }
+    function deleteApp(i) {
+      if (!confirm('"' + state.apps[i].name + '" delete karni hai?')) return;
+      state.apps.splice(i, 1);
+      saveDraft(); renderAll();
+      toast("App delete ho gayi");
+    }
+
+    document.getElementById("adminSearch").addEventListener("input", renderApps);
+    document.querySelectorAll("#adminFilters .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#adminFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        appFilter = btn.dataset.filter;
+        renderApps();
+      });
+    });
+
+    /* Support Widget Sync & Live Preview */
+    function fillSupportInputs() {
+      const s = state.support;
+      document.getElementById("supEnabled").checked = !!s.enabled;
+      document.getElementById("supIcon").value = s.icon || "💬";
+      document.getElementById("supTitle").value = s.title || "";
+      document.getElementById("supSubtitle").value = s.subtitle || "";
+      document.getElementById("supShowWa").checked = s.showWhatsapp !== false;
+      document.getElementById("supWaLabel").value = s.whatsappLabel || "WhatsApp Channel";
+      document.getElementById("supShowMail").checked = s.showEmail !== false;
+      document.getElementById("supMailLabel").value = s.emailLabel || "Email Support";
+      document.getElementById("supShowCopy").checked = s.showCopyEmail !== false;
+      document.getElementById("supCopyLabel").value = s.copyLabel || "Copy Support Email";
+      document.getElementById("supCustomOn").checked = !!s.customEnabled;
+      document.getElementById("supCustomIcon").value = s.customIcon || "📢";
+      document.getElementById("supCustomLabel").value = s.customLabel || "";
+      document.getElementById("supCustomUrl").value = s.customUrl || "";
+      document.querySelectorAll("#colorSwatches .swatch").forEach(sw => {
+        sw.classList.toggle("active", sw.dataset.color === (s.color || "emerald"));
+      });
+      updateSupportPreview();
+    }
+
+    function readSupportInputs() {
+      const s = state.support;
+      s.enabled = document.getElementById("supEnabled").checked;
+      s.icon = document.getElementById("supIcon").value.trim() || "💬";
+      s.title = document.getElementById("supTitle").value.trim();
+      s.subtitle = document.getElementById("supSubtitle").value.trim();
+      s.showWhatsapp = document.getElementById("supShowWa").checked;
+      s.whatsappLabel = document.getElementById("supWaLabel").value.trim() || "WhatsApp Channel";
+      s.showEmail = document.getElementById("supShowMail").checked;
+      s.emailLabel = document.getElementById("supMailLabel").value.trim() || "Email Support";
+      s.showCopyEmail = document.getElementById("supShowCopy").checked;
+      s.copyLabel = document.getElementById("supCopyLabel").value.trim() || "Copy Support Email";
+      s.customEnabled = document.getElementById("supCustomOn").checked;
+      s.customIcon = document.getElementById("supCustomIcon").value.trim() || "📢";
+      s.customLabel = document.getElementById("supCustomLabel").value.trim();
+      s.customUrl = document.getElementById("supCustomUrl").value.trim();
+      saveDraft();
+      renderKPIs();
+      updateSupportPreview();
+    }
+
+    function updateSupportPreview() {
+      const s = state.support;
+      const fab = document.getElementById("prevFab");
+      const pop = document.getElementById("prevPopup");
+      fab.style.display = s.enabled ? "grid" : "none";
+      pop.style.display = s.enabled ? "block" : "none";
+      fab.textContent = s.icon || "💬";
+      fab.className = "prev-fab sw-" + (s.color || "emerald");
+      document.getElementById("prevTitle").textContent = s.title || "Need Help?";
+      document.getElementById("prevSubtitle").textContent = s.subtitle || "";
+      let html = "";
+      if (s.showWhatsapp) html += `<div class="prev-item"><span>💬</span><span>${escapeHtml(s.whatsappLabel)}</span></div>`;
+      if (s.showEmail) html += `<div class="prev-item"><span>✉️</span><span>${escapeHtml(s.emailLabel)}</span></div>`;
+      if (s.showCopyEmail) html += `<div class="prev-item"><span>📋</span><span>${escapeHtml(s.copyLabel)}</span></div>`;
+      if (s.customEnabled && s.customLabel) html += `<div class="prev-item"><span>${escapeHtml(s.customIcon)}</span><span>${escapeHtml(s.customLabel)}</span></div>`;
+      document.getElementById("prevItems").innerHTML = html || `<div class="prev-item" style="color:var(--muted);">No buttons enabled</div>`;
+    }
+
+    [
+      "supEnabled","supIcon","supTitle","supSubtitle","supShowWa","supWaLabel",
+      "supShowMail","supMailLabel","supShowCopy","supCopyLabel",
+      "supCustomOn","supCustomIcon","supCustomLabel","supCustomUrl"
+    ].forEach(id => {
+      document.getElementById(id).addEventListener("input", readSupportInputs);
+      document.getElementById(id).addEventListener("change", readSupportInputs);
+    });
+    document.querySelectorAll("#emojiPicker .em-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("supIcon").value = btn.textContent.trim();
+        readSupportInputs();
+      });
+    });
+    document.querySelectorAll("#colorSwatches .swatch").forEach(sw => {
+      sw.addEventListener("click", () => {
+        state.support.color = sw.dataset.color;
+        document.querySelectorAll("#colorSwatches .swatch").forEach(b => b.classList.remove("active"));
+        sw.classList.add("active");
+        saveDraft(); renderKPIs(); updateSupportPreview();
+      });
+    });
+
+    /* Site Settings Sync */
+    function fillSiteInputs() {
+      document.getElementById("setName").value = state.site.name || "";
+      document.getElementById("setEyebrow").value = state.site.eyebrow || "";
+      document.getElementById("setEmail").value = state.site.email || "";
+      document.getElementById("setWa").value = state.site.whatsappChannel || "";
+      document.getElementById("setGithub").value = state.site.githubUrl || "";
+      document.getElementById("setCopyright").value = state.site.copyright || "";
+    }
+    function readSiteInputs() {
+      state.site.name = document.getElementById("setName").value.trim() || "Faraz Dev";
+      state.site.eyebrow = document.getElementById("setEyebrow").value.trim();
+      state.site.email = document.getElementById("setEmail").value.trim();
+      state.site.whatsappChannel = document.getElementById("setWa").value.trim();
+      state.site.githubUrl = document.getElementById("setGithub").value.trim();
+      state.site.copyright = document.getElementById("setCopyright").value.trim();
+      saveDraft();
+    }
+    ["setName","setEyebrow","setEmail","setWa","setGithub","setCopyright"].forEach(id => {
+      document.getElementById(id).addEventListener("input", readSiteInputs);
+    });
+
+    /* Modal */
+    const modalBg = document.getElementById("modalBg");
+    function openModal(i = -1) {
+      editIndex = i;
+      document.getElementById("modalTitle").textContent = i === -1 ? "Add New App" : "Edit / Rename App";
+      const app = i === -1 ? {} : state.apps[i];
+      document.getElementById("fName").value = app.name || "";
+      document.getElementById("fIcon").value = app.icon || "📱";
+      document.getElementById("fCat").value = app.category || "islamic";
+      document.getElementById("fStatus").value = app.status || "active";
+      document.getElementById("fTagline").value = app.tagline || "";
+      document.getElementById("fDesc").value = app.description || "";
+      document.getElementById("fVersion").value = app.version || "1.0";
+      document.getElementById("fSize").value = app.size || "";
+      document.getElementById("fAndroid").value = app.minAndroid || "Android 7.0+";
+      document.getElementById("fDownload").value = app.downloadUrl || "#";
+      document.getElementById("fDetail").value = app.detailPage || "";
+      document.getElementById("fPrivacy").value = app.privacyPage || "";
+      document.getElementById("fFeatures").value = (app.features || []).join("\n");
+      modalBg.classList.add("open");
+    }
+    function closeModal() { modalBg.classList.remove("open"); }
+    document.getElementById("topAddBtn").addEventListener("click", () => openModal(-1));
+    document.getElementById("cancelModal").addEventListener("click", closeModal);
+    document.getElementById("closeModalX").addEventListener("click", closeModal);
+    modalBg.addEventListener("click", (e) => { if (e.target === modalBg) closeModal(); });
+
+    document.getElementById("appForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("app-" + Date.now());
+      const obj = {
+        id, name,
+        tagline: document.getElementById("fTagline").value.trim(),
+        description: document.getElementById("fDesc").value.trim(),
+        category: document.getElementById("fCat").value,
+        icon: document.getElementById("fIcon").value.trim() || "📱",
+        status: document.getElementById("fStatus").value,
+        version: document.getElementById("fVersion").value.trim(),
+        size: document.getElementById("fSize").value.trim(),
+        minAndroid: document.getElementById("fAndroid").value.trim(),
+        downloadUrl: document.getElementById("fDownload").value.trim() || "#",
+        detailPage: document.getElementById("fDetail").value.trim(),
+        privacyPage: document.getElementById("fPrivacy").value.trim(),
+        features: document.getElementById("fFeatures").value.split("\n").map(s => s.trim()).filter(Boolean)
+      };
+      if (editIndex === -1) state.apps.push(obj);
+      else state.apps[editIndex] = obj;
+      saveDraft(); renderAll(); closeModal();
+      toast("App saved! Export apps.json karke GitHub pe update karein");
+    });
+
+    /* Export / Import */
+    function jsonString() { return JSON.stringify(state, null, 2); }
+    function updateExportBox() {
+      const box = document.getElementById("jsonPreview");
+      if (box) box.value = jsonString();
+    }
+    function copyJson() {
+      navigator.clipboard.writeText(jsonString()).then(() => toast("apps.json Copy ho gaya! GitHub me paste karein"));
+    }
+    function downloadJson() {
+      const blob = new Blob([jsonString()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "apps.json"; a.click();
+      URL.revokeObjectURL(url);
+      toast("apps.json Download ho gaya!");
+    }
+    document.getElementById("topCopyBtn").addEventListener("click", copyJson);
+    document.getElementById("expCopyBtn").addEventListener("click", copyJson);
+    document.getElementById("expDlBtn").addEventListener("click", downloadJson);
+
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("importBox").value);
+        state = mergeDefaults(parsed);
+        saveDraft(); renderAll();
+        toast("JSON Import ho gaya!");
+      } catch {
+        toast("Invalid JSON! Sahi apps.json paste karein");
+      }
+    });
+
+    function renderAll() {
+      renderKPIs();
+      renderApps();
+      fillSupportInputs();
+      fillSiteInputs();
+      updateExportBox();
+    }
+
+    async function loadLive() {
+      try {
+        const res = await fetch("./apps.json?v=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error();
+        state = mergeDefaults(await res.json());
+        localStorage.removeItem(DRAFT_KEY);
+        markDirty(false);
+        renderAll();
+        toast("Live apps.json load ho gaya!");
+      } catch {
+        state = mergeDefaults(DEFAULT_STATE);
+        renderAll();
+      }
+    }
+
+    document.getElementById("expResetBtn").addEventListener("click", () => {
+      if (confirm("Saare draft changes hata kar live apps.json load karein?")) loadLive();
+    });
+
+    (async function init() {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft) {
+        try {
+          state = mergeDefaults(JSON.parse(draft));
+          markDirty(true);
+          renderAll();
+          return;
+        } catch {}
+      }
+      await loadLive();
+    })();
+  </script>
+</body>
+</html>
